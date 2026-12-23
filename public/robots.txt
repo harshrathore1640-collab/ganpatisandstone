@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ganpatisandstone.pages.dev/sitemap.xml
