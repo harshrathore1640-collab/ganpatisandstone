@@ -24,39 +24,39 @@ works = [
     ('home', 'Jodhpuri House Elevation', 'Elevations', 'Bring the entrance, window surrounds and balcony bands together in one sandstone frontage.'),
     ('shop', 'Shop & Showroom Elevation', 'Elevations', 'Frame the display glass and entrance with stone, leaving clear space for shutters, signs and lighting.'),
     ('gate', 'Pravesh Dwar', 'Architecture', 'Mark the approach with a carved sandstone arch or a pair of plain stone piers around a wide gate.'),
-    ('column', 'Patthar Ke Khambhe', 'Architecture', 'Stone pillars give a verandah its rhythm. The base, shaft and carved top can each carry a different level of detail.'),
-    ('temple', 'Patthar Ka Mandir', 'Architecture', 'Plan a compact prayer niche or an outdoor shrine around the deity, the approach and the space for daily worship.'),
+    ('column', 'Stone Pillars', 'Architecture', 'Stone pillars give a verandah its rhythm. The base, shaft and carved top can each carry a different level of detail.'),
+    ('temple', 'Stone Temple', 'Architecture', 'Plan a compact prayer niche or an outdoor shrine around the deity, the approach and the space for daily worship.'),
     ('jali', 'CNC Jali & Nakkashi', 'Carving', 'A pierced jali lets light pass through stone. Relief carving keeps a solid background and draws the pattern in shadow.')]
 work_info = {
-    'door': ('jodhpuri-chaukhat','जोधपुरी पत्थर की चौखट',
+    'door': ('jodhpuri-chaukhat',
         'Start with the face width of each upright. A slim, stepped edge works well beside a modern timber door. A wider face leaves space for a floral bel and a matching top panel. On a front elevation, check how the pattern meets the plinth and window bands.',
         'Send the width at three heights, height on both sides, wall depth and a front view. Note whether the figures describe the clear opening or the outer frame.',
         ['Carved double-door chaukhat','Straight sandstone border','Arched haveli entrance','Deep carved portal']),
-    'window': ('jangla-jharokha','पत्थर के जंगले और झरोखे',
+    'window': ('jangla-jharokha',
         'For a flat surround, choose a sill and two side pieces that follow the line of the door frame. A projecting window can include a chajja, carved brackets and a small parapet. Decide whether the shutters open inward or outward before choosing a projection.',
         'Share opening width, height, sill depth, number of windows and a photo showing the wall above. Mark any existing grille or shutter.',
         ['Recessed stone jangla','Carved jharokha','Shuttered window','Canopied window surround']),
-    'home': ('jodhpuri-elevation','जोधपुरी मकान का अगला भाग',
+    'home': ('jodhpuri-elevation',
         'Choose one feature to carry the most carving, usually the main chaukhat or balcony. Repeat a simpler version at each window. Look at the facade from the road to check how the stone colour sits beside paint, railings and timber.',
         'Send a straight-on photograph or drawing, frontage width, floor heights and a list of openings. Mark the areas to receive stone.',
         ['Traditional haveli frontage','Contemporary villa','Corner residence','Balcony and arch composition']),
-    'shop': ('showroom-elevation','दुकान और शोरूम का फ्रंट',
+    'shop': ('showroom-elevation',
         'Granite can create a crisp border around a glazed shop. Sandstone bands give a longer frontage a softer rhythm. Align joints with the display bays and discuss sign mounting and maintenance access before the layout is cut.',
         'Share the elevation drawing, shutter dimensions, number of bays, signage position and preferred surface finish.',
         ['Dark granite storefront','Sandstone hospitality facade','Glazed showroom','Polished granite entrance']),
-    'gate': ('pravesh-dwar','पत्थर का प्रवेश द्वार',
+    'gate': ('pravesh-dwar',
         'A pedestrian arch can carry a small floral border at eye level. Vehicle entrances need a clear opening and room for the gate to move. Match the piers to the boundary wall and have the site designer confirm support for overhead stone.',
         'Include the clear width and height, pier dimensions, wall height and whether the gate swings or slides.',
         ['Garden arch','Stone gate piers','Carved entrance arch','Ceremonial gateway']),
-    'column': ('stone-pillars','पत्थर के खम्भे',
+    'column': ('stone-pillars',
         'A round shaft catches a gradual band of light. Square faces give more space for a carved panel. When repeating pillars, line up the bases and capitals and confirm any structural requirements with the project engineer.',
         'Give the overall height, base footprint, shaft shape, number of pillars and a drawing of the connection above.',
         ['Fluted verandah columns','Carved capital detail','Square courtyard pillars','Colonnade in sandstone']),
-    'temple': ('stone-mandir','पत्थर का मंदिर',
+    'temple': ('stone-mandir',
         'Begin with the space around the idol. Set the plinth height and leave room for cleaning and lamps before choosing pillars, arches and a shikhara. For an indoor shrine, also check the route through the house for the largest piece.',
         'Send available width, depth, ceiling clearance, idol dimensions and whether the shrine is indoors or outdoors.',
         ['Home prayer shrine','Shikhara mandir','Courtyard shrine','Carved stone pavilion']),
-    'jali': ('cnc-jali-nakkashi','सीएनसी जाली और नक्काशी',
+    'jali': ('cnc-jali-nakkashi',
         'For a screen, compare the openings with the stone left between them. On a solid panel, choose the direction of light before deciding the depth of the motif. A single repeat at actual size helps judge scale before cutting several panels.',
         'Share a clear drawing, finished panel size, border width, number of repeats and whether the design should be pierced or carved in relief.',
         ['Floral relief border','Geometric pierced jali','Lotus medallion','Interlocking stone screen'])
@@ -121,23 +121,23 @@ def tiles(items):
 def gallery(items):
     cards = []
     for key, name, group, intro in items:
-        slug, local, *_ = work_info[key]
+        slug, *_ = work_info[key]
         cards.append(f'''<article data-group="{group}">
         <a class="work-card" href="/craft/{slug}/">
             <div class="photo">{img(key+'-1')}</div>
-            <h3>{name} →</h3><span lang="hi">{local}</span>
+            <h3>{name} →</h3>
         </a><p>{intro}</p></article>''')
     return ''.join(cards)
 
 def work_page(key, name, group, intro):
-    slug, local, guide, sizes, _ = work_info[key]
+    slug, guide, sizes, _ = work_info[key]
     cards = []
     for photo, caption in designs[key]:
         cards.append(f'''<article>
         <button class="photo" data-item="{photo}" data-series="{key}" aria-label="Enlarge {caption}">{img(photo)}</button>
         <h3>{caption}</h3>{ask(photo)}</article>''')
     body = f'''<section class="cover"><a href="/">Home</a> / <a href="/craft/">Craftsmanship</a> / {name}
-    <h1>{name}</h1><span lang="hi">{local}</span><p>{intro}</p></section>
+    <h1>{name}</h1><p>{intro}</p></section>
     <section>{title('Design references', 'Explore the details')}<p>{guide}</p>
     <div class="grid pair">{''.join(cards)}</div></section>
     <section>{title('Planning your order','What to measure')}<p>{sizes}</p>
@@ -210,7 +210,7 @@ for i,(s,n,k,lead,origin,uses,q,a) in enumerate(materials):
         '<section>'+title('Stone guide','Selection & care')+faq([(q,a),('How do I care for this stone?',care)])+
         '<div class="grid pair">'+tiles(related)+'</div></section>')
 filters = ''.join(f'<button aria-pressed="{str(i==0).lower()}">{x}</button>' for i,x in enumerate(['All','Frames','Elevations','Architecture','Carving']))
-intro = 'Explore design references for पत्थर की चौखट, architectural frames, façades and carved elements. Choose a category to compare four designs and see what to measure for a quote.'
+intro = 'Explore design references for architectural frames, façades and carved elements. Choose a category to compare four designs and see what to measure for a quote.'
 page('craft/','Explore Our Craftsmanship',intro,cover('Explore Our Craftsmanship',intro)+f'<section><div class="filters">{filters}</div><div class="grid work-grid">{gallery(works)}</div></section>')
 for category in works:
     work_page(*category)

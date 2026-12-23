@@ -208,7 +208,7 @@ function showChoices(choices) {
     const button = document.createElement('button')
     button.textContent = choice
     button.onclick = () => {
-      if (choice === 'More') showChoices(['Pravesh Dwar','Pillars','Mandir','CNC Jali','Stone supply'])
+      if (choice === 'More') showChoices(['Pravesh Dwar','Stone Pillars','Stone Temple','CNC Jali','Stone supply'])
       else answer(choice)
     }
     answers.append(button)
